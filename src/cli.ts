@@ -1,5 +1,6 @@
 
-import { resolve } from 'node:path';
+import { writeFileSync, mkdirSync } from 'node:fs';
+import { resolve, dirname } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { instant,integer,number,object,point,records,identifier,readDataset,readModel,requireThat } from './data/contract.js';
 import { Observations } from './data/samples.js';
@@ -16,6 +17,13 @@ import { coverage } from './operator/coverage.js';
 import { calibrate } from './validation/calibration.js';
 import { inventory,subset } from './data/selection.js';
 import { atomic,bounded,Reports } from './storage/reports.js';
+import { trackLineage } from './lineage/track.js';
+import { LineageStore,parseOptionOverrides } from './lineage/store.js';
+import { queryRegion } from './lineage/graph.js';
+import { reassessRuns } from './lineage/reassess.js';
+import { renderCompositeSvg } from './lineage/map.js';
+import { renderCompositePng } from './lineage/png-map.js';
+import { runDemo } from './lineage/demo.js';
 
 const commands={
   surface:'--data DATA --profile MODEL --time UTC [--tile N --cache N --out FILE]',
@@ -42,6 +50,13 @@ const commands={
   contributors:'--archive DIR --id NAME',
   audit:'--archive DIR',
   recover:'--archive DIR',
+  'lineage-track':'--data DATA --profile MODEL --store DIR --name NAME [--times UTC,UTC] [--cold N --z N --minimum N --diagonal 0|1] [--move N --floor N --max-degree N --gap-radius N --max-gap-frames N --force 0|1]',
+  'lineage-list':'--store DIR',
+  'lineage-show':'--store DIR --name NAME [--section summary|graph|ledger|all]',
+  'lineage-query':'--store DIR --name NAME [--time UTC] [--region ID | --cell N | --x KM --y KM]',
+  'lineage-map':'--store DIR --name NAME [--svg FILE --png FILE]',
+  'lineage-reassess':'--store DIR --old NAME --new NAME',
+  'lineage-demo':'[--out DIR]',
 };
 
 class Args {
@@ -52,7 +67,7 @@ class Args {
     for(let i=1;i<input.length;i+=2) {
       const key=input[i];
       const value=input[i+1];
-      requireThat(/^--[a-z]+$/.test(key) && value && !value.startsWith('--') && !this.values.has(key),
+      requireThat(/^--[a-z][a-z-]*$/.test(key) && value && !value.startsWith('--') && !this.values.has(key),
         'options','参数无值或重复 '+key);
       this.values.set(key,value);
     }
@@ -117,6 +132,13 @@ function target(args:Args) {
 function compareOptions(args:Args) {
   return {threshold:args.num('--threshold',8),z:args.num('--z',1.96),
     minimum:args.whole('--minimum',1),diagonal:args.flag('--diagonal')};
+}
+
+function optionalNumber(args:Args,key:string):number|undefined {
+  const raw=args.take(key,'');
+  if(raw==='') return undefined;
+  requireThat(/^-?\d+(?:\.\d+)?$/.test(raw),key,'需要十进制数字');
+  return Number(raw);
 }
 
 export function run(words:string[]):unknown {
@@ -306,6 +328,119 @@ export function run(words:string[]):unknown {
         return storage.list();
       }
       return args.command==='recover'?{recovered:storage.recover()}:storage.audit();
+    }
+    case 'lineage-track': {
+      const dataPath=args.take('--data');
+      const profilePath=args.take('--profile');
+      const store=new LineageStore(args.take('--store'));
+      const name=identifier(args.take('--name'),'运行名称');
+      const timesText=args.take('--times','');
+      const times=timesText?timesText.split(',').map(value=>instant(value,'time')):undefined;
+      const options=parseOptionOverrides({
+        cold:optionalNumber(args,'--cold'),
+        z:optionalNumber(args,'--z'),
+        minimum:optionalNumber(args,'--minimum'),
+        diagonal:args.flag('--diagonal') || undefined,
+        move:optionalNumber(args,'--move'),
+        floor:optionalNumber(args,'--floor'),
+        maxDegree:optionalNumber(args,'--max-degree'),
+        gapRadius:optionalNumber(args,'--gap-radius'),
+        maxGapFrames:optionalNumber(args,'--max-gap-frames'),
+      });
+      const force=args.flag('--force');
+      args.end();
+      const dataset=readDataset(json(dataPath));
+      const profile=readModel(json(profilePath));
+      const report=trackLineage({dataset,profile,options,times}).report;
+      const manifest=store.saveRun({name,report,dataset,profile,force});
+      store.writeArtifact(name,'composite.svg',renderCompositeSvg(report));
+      store.writeArtifact(name,'composite.png',renderCompositePng(report));
+      return {manifest,summary:report.summary,times:report.times,
+        artifacts:['composite.svg','composite.png']};
+    }
+    case 'lineage-list': {
+      const store=new LineageStore(args.take('--store'));
+      args.end();
+      return store.list();
+    }
+    case 'lineage-show': {
+      const store=new LineageStore(args.take('--store'));
+      const name=identifier(args.take('--name'),'运行名称');
+      const section=args.take('--section','summary');
+      args.end();
+      const report=store.loadReport(name);
+      if(section==='all') return report;
+      if(section==='graph') {
+        return {graph:report.graph,components:report.components,events:report.events,
+          boundaries:[...report.boundaries,...report.gapBoundaries].map(b=>({
+            step:b.step,fromTime:b.fromTime,toTime:b.toTime,adjacent:b.adjacent,
+            ambiguous:b.ambiguous,optimalCount:b.optimalCount,optimalScore:b.optimalScore,
+            selectedLinkIds:b.selectedLinkIds,events:b.events,
+            links:b.links.map(l=>({id:l.id,from:l.from,to:l.to,score:Number(l.score.toFixed(4)),
+              grade:l.grade,selected:l.selected,feasible:l.feasible,acrossGap:l.acrossGap,
+              overlapCells:l.overlapCells,boundaryContacts:l.boundaryContacts,
+              centroidDistanceKm:Number(l.centroidDistanceKm.toFixed(2)),
+              cellSupportedStations:l.cellSupportedStations,missingStations:l.missingStations,
+              reasons:l.reasons,gaps:l.gaps}))}))};
+      }
+      if(section==='ledger') return {ledger:report.ledger};
+      return {
+        name,createdAt:report.createdAt,datasetId:report.datasetId,dataHash:report.dataHash,
+        profileId:report.profileId,options:report.options,times:report.times,summary:report.summary,
+        frames:report.frames.map(f=>({time:f.time,missingStations:f.missingStations,
+          regions:f.regions.map(r=>({id:r.id,cells:r.cells,confirmedCells:r.confirmedCells,
+            possibleCells:r.possibleCells,support:r.support,centroid:r.centroid,
+            meanTemperature:Number(r.meanTemperature.toFixed(2)),stations:r.stations,
+            missingWithin:r.missingWithin}))})),
+        events:report.events,components:report.components,
+        mergeAudits:report.ledger.mergeAudits,birthAudits:report.ledger.birthAudits,
+      };
+    }
+    case 'lineage-query': {
+      const store=new LineageStore(args.take('--store'));
+      const name=identifier(args.take('--name'),'运行名称');
+      const timeText=args.take('--time','');
+      const time=timeText?instant(timeText,'time'):undefined;
+      const regionId=args.take('--region','');
+      const cellText=args.take('--cell','');
+      const xText=args.take('--x','');
+      const yText=args.take('--y','');
+      args.end();
+      const report=store.loadReport(name);
+      let selector;
+      if(regionId) selector={kind:'id' as const,id:identifier(regionId,'区域编号')};
+      else if(cellText!=='') selector={kind:'cell' as const,index:integer(Number(cellText),0,1000000,'cell')};
+      else if(xText!=='' && yText!=='') selector={kind:'coordinate' as const,x:number(Number(xText),-10000,10000,'x'),y:number(Number(yText),-10000,10000,'y')};
+      else requireThat(false,'lineage-query','需要 --region ID，或 --cell 偏移，或 --x/--y 坐标');
+      return queryRegion(report,time,selector);
+    }
+    case 'lineage-map': {
+      const store=new LineageStore(args.take('--store'));
+      const name=identifier(args.take('--name'),'运行名称');
+      const svgPath=args.take('--svg','');
+      const pngPath=args.take('--png','');
+      args.end();
+      const report=store.loadReport(name);
+      const svg=renderCompositeSvg(report);
+      const png=renderCompositePng(report);
+      const written:string[]=[];
+      if(svgPath) { atomic(svgPath,svg); written.push(svgPath); }
+      else written.push(store.writeArtifact(name,'composite.svg',svg));
+      if(pngPath) { mkdirSync(dirname(resolve(pngPath)),{recursive:true}); writeFileSync(pngPath,png); written.push(pngPath); }
+      else written.push(store.writeArtifact(name,'composite.png',png));
+      return {name,written,svgBytes:Buffer.byteLength(svg),pngBytes:png.length};
+    }
+    case 'lineage-reassess': {
+      const store=new LineageStore(args.take('--store'));
+      const oldName=identifier(args.take('--old'),'旧版本');
+      const newName=identifier(args.take('--new'),'新版本');
+      args.end();
+      return reassessRuns(store.loadReport(oldName),store.loadReport(newName),oldName,newName);
+    }
+    case 'lineage-demo': {
+      const out=args.take('--out','examples/valley-lineage');
+      args.end();
+      return runDemo(out);
     }
     default:
       requireThat(false,'command','未知操作 '+args.command);

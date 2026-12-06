@@ -1,0 +1,19 @@
+{
+  "coldThresholdC": 5,
+  "z": 1,
+  "minimumCells": 3,
+  "diagonal": false,
+  "maxMoveKm": 24,
+  "linkScoreFloor": 0.25,
+  "maxDegree": 3,
+  "gapRadiusKm": 15,
+  "maxGapFrames": 2,
+  "tieEps": 1e-9,
+  "weights": {
+    "overlap": 0.34,
+    "edge": 0.2,
+    "position": 0.16,
+    "station": 0.16,
+    "certainty": 0.14
+  }
+}

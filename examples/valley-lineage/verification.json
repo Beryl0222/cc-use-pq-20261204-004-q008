@@ -1,0 +1,1181 @@
+{
+  "ok": true,
+  "generatedAt": "2026-12-06T08:00:00.000Z",
+  "out": "/workspace/examples/valley-lineage",
+  "checks": [
+    {
+      "id": "times-six",
+      "title": "六个 6 小时间隔时刻齐全",
+      "ok": true,
+      "detail": "2026-12-04T00:00:00Z | 2026-12-04T06:00:00Z | 2026-12-04T12:00:00Z | 2026-12-04T18:00:00Z | 2026-12-05T00:00:00Z | 2026-12-05T06:00:00Z"
+    },
+    {
+      "id": "split-detected",
+      "title": "T1→T2 谷口冷区被判为分裂（两支都进入规范图）",
+      "ok": true,
+      "detail": "T1V=1-R2；T2 西=2-R2 东=2-R3；分裂事件：区域 1-R2 在该时段一分为二（2-R2 重叠 16 格，2-R3 重叠 16 格）；两支都有格点/边缘证据，按分裂分别追查，不能把任一支当作原区的唯一延续。",
+      "data": {
+        "splitLinks": [
+          {
+            "id": "1:1-R2->2-R2",
+            "score": 0.7432406334405847,
+            "overlap": 16
+          },
+          {
+            "id": "1:1-R2->2-R3",
+            "score": 0.7432406334405847,
+            "overlap": 16
+          }
+        ]
+      }
+    },
+    {
+      "id": "split-tie-not-unique",
+      "title": "分裂两支边缘/位置证据同分，最优匹配枚举保留两个同分解",
+      "ok": true,
+      "detail": "两支分数 0.743241 / 0.743241（重叠 16/16，共边 51/51）；最优匹配数=2，不同去向组合=2",
+      "data": {
+        "optimalCount": 2,
+        "matchings": [
+          {
+            "score": 1.7310667203971066,
+            "assignment": [
+              {
+                "from": "1-R1",
+                "to": "2-R1",
+                "linkId": "1:1-R1->2-R1",
+                "score": 0.9878260869565219
+              },
+              {
+                "from": "1-R2",
+                "to": "2-R2",
+                "linkId": "1:1-R2->2-R2",
+                "score": 0.7432406334405847
+              }
+            ]
+          },
+          {
+            "score": 1.7310667203971066,
+            "assignment": [
+              {
+                "from": "1-R1",
+                "to": "2-R1",
+                "linkId": "1:1-R1->2-R1",
+                "score": 0.9878260869565219
+              },
+              {
+                "from": "1-R2",
+                "to": "2-R3",
+                "linkId": "1:1-R2->2-R3",
+                "score": 0.7432406334405847
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "query-shows-alternatives",
+      "title": "从 T1 谷口区查询可见两支并列去向且标记不唯一",
+      "ok": true,
+      "detail": "候选去向 2-R2、2-R3；解释：1-R2（2026-12-04T06:00:00Z，69 格）：来路中包含分裂；来路中包含后续汇合；存在同分最优匹配，答案不唯一。；提示：时段 2026-12-04T06:00:00Z→2026-12-04T12:00:00Z 存在 2 个总分相同的最优匹配，不能把其中任意一个当作唯一答案"
+    },
+    {
+      "id": "gap-unconfirmed-v1",
+      "title": "初版 T3 测站失联：P 片缺席，T2→T4 为无法确认桥接而非消失+新生",
+      "ok": true,
+      "detail": "T3 映射到 P 的区域=无；桥接 2:2-R1->4-R1，缺站 [P1]；缺测帧足迹状态 {\"unsupported\":23}",
+      "data": {
+        "gapLink": {
+          "id": "2:2-R1->4-R1",
+          "step": 2,
+          "fromTime": "2026-12-04T12:00:00Z",
+          "toTime": "2026-12-05T00:00:00Z",
+          "from": "2-R1",
+          "to": "4-R1",
+          "acrossGap": true,
+          "gapTimeIndices": [
+            3
+          ],
+          "feasible": true,
+          "selected": true,
+          "grade": "strong",
+          "score": 0.9878260869565219,
+          "parts": {
+            "overlap": 1,
+            "edge": 1,
+            "position": 1,
+            "station": 1,
+            "certainty": 0.9130434782608695
+          },
+          "overlapCells": 23,
+          "overlapIndices": [
+            302,
+            344,
+            345,
+            346,
+            347,
+            388,
+            389,
+            390,
+            391,
+            431,
+            432,
+            433,
+            434,
+            435,
+            475,
+            476,
+            477,
+            478,
+            519,
+            520,
+            521,
+            522,
+            564
+          ],
+          "overlapFromRatio": 1,
+          "overlapToRatio": 1,
+          "boundaryContacts": 68,
+          "minCellDistanceKm": 0,
+          "centroidDistanceKm": 0,
+          "moveBudgetKm": 24,
+          "cellSupportedStations": [
+            "P1",
+            "P2",
+            "P3"
+          ],
+          "sharedStations": [
+            "P1",
+            "P2",
+            "P3"
+          ],
+          "stationOverlapCells": {
+            "P1": 23,
+            "P2": 23,
+            "P3": 23
+          },
+          "confirmedOverlapCells": 21,
+          "possibleOverlapCells": 2,
+          "missingStations": [
+            "P1"
+          ],
+          "reasons": [
+            "格点重叠 23 个（占来源 100%、去向 100%）",
+            "掩膜共边接触 68 对",
+            "质心位移 0.0 km / 允许 24 km",
+            "共同格点支持站 P1、P2、P3"
+          ],
+          "gaps": [
+            "跨越缺测时刻 T3，中间帧没有该区域的直接观测",
+            "2 个重叠格点至少在一个时刻仅为 possible 冷证据，关联保留但降级",
+            "缺测帧相关站点：P1"
+          ],
+          "gapCellStates": {
+            "unsupported": 23
+          }
+        }
+      }
+    },
+    {
+      "id": "other-side-independent",
+      "title": "远侧 P 与谷口 V/新生 N 全程无关联边、无格点重叠",
+      "ok": true,
+      "detail": "跨角色边 0 条；同刻共享格点 0 个"
+    },
+    {
+      "id": "merge-detected-and-ledger",
+      "title": "T4→T5 两支汇合；重叠并集去重、重复声称=0、新格点单列",
+      "ok": true,
+      "detail": "汇合区 5-R2 共 92 格；与 2 个来源的重叠并集 63 格（重叠量是格点证据而非新增面积），其中可沿分裂前轨迹追溯到原区域的部分按原来源只计一次（来源：2-R2 3 格、1-R2 6 格、3-R1 4 格、4-R2 20 格、4-R3 23 格、3-R2 4 格、2-R3 3 格）；被多条入边重复声称 0 格；汇合时新进入冷区 29 格。",
+      "data": {
+        "timeIndex": 5,
+        "regionId": "5-R2",
+        "incoming": [
+          {
+            "from": "4-R2",
+            "overlapCells": 30,
+            "indices": [
+              842,
+              843,
+              844,
+              845,
+              846,
+              847,
+              885,
+              886,
+              887,
+              888,
+              889,
+              890,
+              891,
+              892,
+              929,
+              930,
+              931,
+              932,
+              933,
+              934,
+              935,
+              972,
+              973,
+              974,
+              977,
+              978,
+              979,
+              980,
+              1023,
+              1024
+            ],
+            "origins": {
+              "2-R2": 3,
+              "1-R2": 3,
+              "3-R1": 4,
+              "4-R2": 20
+            }
+          },
+          {
+            "from": "4-R3",
+            "overlapCells": 33,
+            "indices": [
+              853,
+              854,
+              855,
+              856,
+              857,
+              858,
+              896,
+              897,
+              898,
+              899,
+              900,
+              901,
+              902,
+              903,
+              904,
+              905,
+              941,
+              942,
+              943,
+              944,
+              945,
+              946,
+              947,
+              948,
+              984,
+              985,
+              986,
+              987,
+              990,
+              991,
+              992,
+              1028,
+              1029
+            ],
+            "origins": {
+              "4-R3": 23,
+              "3-R2": 4,
+              "1-R2": 3,
+              "2-R3": 3
+            }
+          }
+        ],
+        "uniqueInheritedCells": 63,
+        "doubleClaimedCells": 0,
+        "newCells": 29,
+        "originBreakdown": {
+          "2-R2": 3,
+          "1-R2": 6,
+          "3-R1": 4,
+          "4-R2": 20,
+          "4-R3": 23,
+          "3-R2": 4,
+          "2-R3": 3
+        },
+        "note": "汇合区 5-R2 共 92 格；与 2 个来源的重叠并集 63 格（重叠量是格点证据而非新增面积），其中可沿分裂前轨迹追溯到原区域的部分按原来源只计一次（来源：2-R2 3 格、1-R2 6 格、3-R1 4 格、4-R2 20 格、4-R3 23 格、3-R2 4 格、2-R3 3 格）；被多条入边重复声称 0 格；汇合时新进入冷区 29 格。"
+      }
+    },
+    {
+      "id": "split-merge-one-component",
+      "title": "分裂再汇合的全部区域属于同一条来路分量",
+      "ok": true,
+      "detail": "分量 C2 含 9 个区域；角色区域 9 个；遗漏 []；kinds=[continue,merge,split]",
+      "data": {
+        "id": "C2",
+        "regionIds": [
+          "0-R2",
+          "1-R2",
+          "2-R2",
+          "2-R3",
+          "3-R1",
+          "3-R2",
+          "4-R2",
+          "4-R3",
+          "5-R2"
+        ],
+        "timeFrom": "2026-12-04T00:00:00Z",
+        "timeTo": "2026-12-05T06:00:00Z",
+        "timeIndexSpan": [
+          0,
+          5
+        ],
+        "kinds": [
+          "continue",
+          "merge",
+          "split"
+        ],
+        "originRegionIds": [
+          "0-R2"
+        ]
+      }
+    },
+    {
+      "id": "only-true-new-zone-is-birth",
+      "title": "多次补测前的初版中，唯一新生是 T5 东北 N；分裂支/汇合区/重现 P 均不记出生",
+      "ok": true,
+      "detail": "出生区域 [5-R3]，角色 [N]；N=5-R3，11 格全 confirmed"
+    },
+    {
+      "id": "new-zone-not-merged-by-proximity",
+      "title": "真实新生 N 不与近侧冷区合并；距离/移动闸门外的候选一律不选",
+      "ok": true,
+      "detail": "4:4-R3->5-R3 score=0.136 feasible=false ov=0 edge=0 cd=26.5 selected=false；4:4-R1->5-R3 score=0.134 feasible=false ov=0 edge=0 cd=41.4 selected=false；4:4-R2->5-R3 score=0.118 feasible=false ov=0 edge=0 cd=56.0 selected=false",
+      "data": {
+        "nCandidates": [
+          {
+            "id": "4:4-R3->5-R3",
+            "step": 4,
+            "fromTime": "2026-12-05T00:00:00Z",
+            "toTime": "2026-12-05T06:00:00Z",
+            "from": "4-R3",
+            "to": "5-R3",
+            "acrossGap": false,
+            "gapTimeIndices": [],
+            "feasible": false,
+            "selected": false,
+            "grade": "weak",
+            "score": 0.1357777777777778,
+            "parts": {
+              "overlap": 0,
+              "edge": 0,
+              "position": 0,
+              "station": 0.09999999999999999,
+              "certainty": 0.8555555555555556
+            },
+            "overlapCells": 0,
+            "overlapIndices": [],
+            "overlapFromRatio": 0,
+            "overlapToRatio": 0,
+            "boundaryContacts": 0,
+            "minCellDistanceKm": 13.462912017836262,
+            "centroidDistanceKm": 26.524156239125325,
+            "moveBudgetKm": 24,
+            "cellSupportedStations": [],
+            "sharedStations": [
+              "N2"
+            ],
+            "stationOverlapCells": {},
+            "confirmedOverlapCells": 0,
+            "possibleOverlapCells": 0,
+            "missingStations": [],
+            "reasons": [
+              "质心位移 26.5 km / 允许 24 km",
+              "贡献站并集交集 1 个（无同格点双重支持）",
+              "无格点重叠与共边接触：仅位置接近，不能作为同一冷区传递的充分证据"
+            ],
+            "gaps": []
+          },
+          {
+            "id": "4:4-R1->5-R3",
+            "step": 4,
+            "fromTime": "2026-12-05T00:00:00Z",
+            "toTime": "2026-12-05T06:00:00Z",
+            "from": "4-R1",
+            "to": "5-R3",
+            "acrossGap": false,
+            "gapTimeIndices": [],
+            "feasible": false,
+            "selected": false,
+            "grade": "weak",
+            "score": 0.13391304347826088,
+            "parts": {
+              "overlap": 0,
+              "edge": 0,
+              "position": 0,
+              "station": 0,
+              "certainty": 0.9565217391304348
+            },
+            "overlapCells": 0,
+            "overlapIndices": [],
+            "overlapFromRatio": 0,
+            "overlapToRatio": 0,
+            "boundaryContacts": 0,
+            "minCellDistanceKm": 27.95084971874737,
+            "centroidDistanceKm": 41.382363393117124,
+            "moveBudgetKm": 24,
+            "cellSupportedStations": [],
+            "sharedStations": [],
+            "stationOverlapCells": {},
+            "confirmedOverlapCells": 0,
+            "possibleOverlapCells": 0,
+            "missingStations": [],
+            "reasons": [
+              "质心位移 41.4 km / 允许 24 km",
+              "无格点重叠与共边接触：仅位置接近，不能作为同一冷区传递的充分证据"
+            ],
+            "gaps": []
+          },
+          {
+            "id": "4:4-R2->5-R3",
+            "step": 4,
+            "fromTime": "2026-12-05T00:00:00Z",
+            "toTime": "2026-12-05T06:00:00Z",
+            "from": "4-R2",
+            "to": "5-R3",
+            "acrossGap": false,
+            "gapTimeIndices": [],
+            "feasible": false,
+            "selected": false,
+            "grade": "weak",
+            "score": 0.11833333333333335,
+            "parts": {
+              "overlap": 0,
+              "edge": 0,
+              "position": 0,
+              "station": 0,
+              "certainty": 0.8452380952380952
+            },
+            "overlapCells": 0,
+            "overlapIndices": [],
+            "overlapFromRatio": 0,
+            "overlapToRatio": 0,
+            "boundaryContacts": 0,
+            "minCellDistanceKm": 42.573465914816005,
+            "centroidDistanceKm": 55.96409451857009,
+            "moveBudgetKm": 24,
+            "cellSupportedStations": [],
+            "sharedStations": [],
+            "stationOverlapCells": {},
+            "confirmedOverlapCells": 0,
+            "possibleOverlapCells": 0,
+            "missingStations": [],
+            "reasons": [
+              "质心位移 56.0 km / 允许 24 km",
+              "无格点重叠与共边接触：仅位置接近，不能作为同一冷区传递的充分证据"
+            ],
+            "gaps": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "trace-from-merge-endpoint",
+      "title": "从 T5 汇合区反查可经两支追溯到 T0 原区，含分裂与汇合",
+      "ok": true,
+      "detail": "5-R2→4-R2→3-R1→2-R2→1-R2→0-R2 [merge/continue/continue/split/continue]\n  5-R2→4-R3→3-R2→2-R3→1-R2→0-R2 [merge/continue/continue/split/continue]"
+    },
+    {
+      "id": "trace-from-origin-endpoint",
+      "title": "从 T0 原区正查可见分裂两支并在 T5 汇合",
+      "ok": true,
+      "detail": "0-R2→1-R2→2-R2→3-R1→4-R2→5-R2 [continue/split/continue/continue/merge]\n  0-R2→1-R2→2-R3→3-R2→4-R3→5-R2 [continue/split/continue/continue/merge]"
+    },
+    {
+      "id": "trace-p-gap-evidence",
+      "title": "从 T4 重现的 P 反查得到跨 T3 缺测的无法确认跳边及缺口站点",
+      "ok": true,
+      "detail": "4-R1→2-R1→1-R1→0-R1\n该区域牵涉跨缺测桥接边 2:2-R1->4-R1，关联为无法确认，需补入缺测时刻实测后重判"
+    },
+    {
+      "id": "v2-gap-reassessed",
+      "title": "第二轮补测后 P 链经 T3 P3 连续，旧缺口桥接被重新判定",
+      "ok": true,
+      "detail": "补入缺测帧实测后，旧版“无法确认”桥接被 2 段相邻证据链取代（2-R1→3-R1/continue，3-R1→4-R1/continue）",
+      "data": {
+        "oldName": "round1-initial",
+        "newName": "round2-recovered",
+        "oldDataSha": "2ebf40daa215737628c8b812d3caa9373977a90ef677f3192606d553770d1158",
+        "newDataSha": "d3df8ffab7e2ade512cb1ba240e7d2701e3f9c0fe706d539795e263357aa6694",
+        "dataChanged": true,
+        "regionMatches": [
+          {
+            "timeIndex": 0,
+            "oldId": "0-R1",
+            "newId": "0-R1",
+            "overlapCells": 16,
+            "oldCells": 16,
+            "newCells": 16
+          },
+          {
+            "timeIndex": 0,
+            "oldId": "0-R2",
+            "newId": "0-R2",
+            "overlapCells": 36,
+            "oldCells": 36,
+            "newCells": 36
+          },
+          {
+            "timeIndex": 1,
+            "oldId": "1-R1",
+            "newId": "1-R1",
+            "overlapCells": 23,
+            "oldCells": 23,
+            "newCells": 23
+          },
+          {
+            "timeIndex": 1,
+            "oldId": "1-R2",
+            "newId": "1-R2",
+            "overlapCells": 69,
+            "oldCells": 69,
+            "newCells": 69
+          },
+          {
+            "timeIndex": 2,
+            "oldId": "2-R1",
+            "newId": "2-R1",
+            "overlapCells": 23,
+            "oldCells": 23,
+            "newCells": 23
+          },
+          {
+            "timeIndex": 2,
+            "oldId": "2-R2",
+            "newId": "2-R2",
+            "overlapCells": 21,
+            "oldCells": 21,
+            "newCells": 21
+          },
+          {
+            "timeIndex": 2,
+            "oldId": "2-R3",
+            "newId": "2-R3",
+            "overlapCells": 21,
+            "oldCells": 21,
+            "newCells": 21
+          },
+          {
+            "timeIndex": 3,
+            "oldId": "3-R1",
+            "newId": "3-R2",
+            "overlapCells": 26,
+            "oldCells": 26,
+            "newCells": 26
+          },
+          {
+            "timeIndex": 3,
+            "oldId": "3-R2",
+            "newId": "3-R3",
+            "overlapCells": 26,
+            "oldCells": 26,
+            "newCells": 26
+          },
+          {
+            "timeIndex": 4,
+            "oldId": "4-R1",
+            "newId": "4-R1",
+            "overlapCells": 23,
+            "oldCells": 23,
+            "newCells": 23
+          },
+          {
+            "timeIndex": 4,
+            "oldId": "4-R2",
+            "newId": "4-R2",
+            "overlapCells": 42,
+            "oldCells": 42,
+            "newCells": 42
+          },
+          {
+            "timeIndex": 4,
+            "oldId": "4-R3",
+            "newId": "4-R3",
+            "overlapCells": 45,
+            "oldCells": 45,
+            "newCells": 45
+          },
+          {
+            "timeIndex": 5,
+            "oldId": "5-R1",
+            "newId": "5-R1",
+            "overlapCells": 23,
+            "oldCells": 23,
+            "newCells": 23
+          },
+          {
+            "timeIndex": 5,
+            "oldId": "5-R2",
+            "newId": "5-R2",
+            "overlapCells": 92,
+            "oldCells": 92,
+            "newCells": 92
+          },
+          {
+            "timeIndex": 5,
+            "oldId": "5-R3",
+            "newId": "5-R3",
+            "overlapCells": 11,
+            "oldCells": 11,
+            "newCells": 11
+          }
+        ],
+        "newRegions": [
+          {
+            "time": "2026-12-04T18:00:00Z",
+            "id": "3-R1",
+            "cells": 22
+          }
+        ],
+        "disappearedRegions": [],
+        "linkChanges": [
+          {
+            "key": "2:2-R1->4-R1",
+            "step": 2,
+            "oldRelation": "unconfirmed",
+            "newRelation": "absent",
+            "oldGrade": "strong",
+            "oldScore": 0.9878260869565219,
+            "changed": true,
+            "addedStations": [],
+            "removedStations": [
+              "P1",
+              "P2",
+              "P3"
+            ],
+            "overlapDelta": -23
+          }
+        ],
+        "gapResolutions": [
+          {
+            "oldGapLinkId": "2:2-R1->4-R1",
+            "oldFrom": "2-R1",
+            "oldTo": "4-R1",
+            "oldMissingStations": [
+              "P1"
+            ],
+            "newPath": [
+              {
+                "step": 2,
+                "from": "2-R1",
+                "to": "3-R1",
+                "relation": "continue",
+                "grade": "supported",
+                "overlapCells": 22,
+                "stations": [
+                  "P1",
+                  "P2",
+                  "P3"
+                ]
+              },
+              {
+                "step": 3,
+                "from": "3-R1",
+                "to": "4-R1",
+                "relation": "continue",
+                "grade": "supported",
+                "overlapCells": 22,
+                "stations": [
+                  "P1",
+                  "P2",
+                  "P3"
+                ]
+              }
+            ],
+            "resolved": true,
+            "note": "补入缺测帧实测后，旧版“无法确认”桥接被 2 段相邻证据链取代（2-R1→3-R1/continue，3-R1→4-R1/continue）"
+          }
+        ],
+        "notes": [
+          "资料摘要变化：2ebf40daa215 → d3df8ffab7e2（补入实测后重新判定）",
+          "补入缺测帧实测后，旧版“无法确认”桥接被 2 段相邻证据链取代（2-R1→3-R1/continue，3-R1→4-R1/continue）"
+        ]
+      }
+    },
+    {
+      "id": "v3-supplement-strengthens",
+      "title": "第三轮补入 PX 后 P 链支持站与确认格增多，重判差异可追溯",
+      "ok": true,
+      "detail": "T3 P 确认格 15→32，区域格 22→40；含 PX 新增支持的关联变化 5 条"
+    },
+    {
+      "id": "deterministic-rerun",
+      "title": "相同资料/模型/选项可重跑且结果逐字段一致",
+      "ok": true,
+      "detail": "重复追查报告完全一致"
+    },
+    {
+      "id": "map-renderable",
+      "title": "多时次合成图 SVG/PNG 均可由报告重渲染",
+      "ok": true,
+      "detail": "svg 833129 字符；png 20328 字节，签名合法=true"
+    },
+    {
+      "id": "store-three-versions",
+      "title": "运行存储保留三轮独立版本与摘要",
+      "ok": true,
+      "detail": "round1-initial(96543ed98688,adc552c5), round2-recovered(9890a8679923,9c7a4e61), round3-supplement(fac843511a73,6880c883)"
+    },
+    {
+      "id": "store-old-version-intact",
+      "title": "旧版 round1 重新加载后仍保留缺测桥接结论",
+      "ok": true,
+      "detail": "round1 gapBridges=1，ambiguous=1"
+    }
+  ],
+  "reassessments": [
+    {
+      "oldName": "round1-initial",
+      "newName": "round2-recovered",
+      "oldDataSha": "2ebf40daa215737628c8b812d3caa9373977a90ef677f3192606d553770d1158",
+      "newDataSha": "d3df8ffab7e2ade512cb1ba240e7d2701e3f9c0fe706d539795e263357aa6694",
+      "dataChanged": true,
+      "regionMatches": [
+        {
+          "timeIndex": 0,
+          "oldId": "0-R1",
+          "newId": "0-R1",
+          "overlapCells": 16,
+          "oldCells": 16,
+          "newCells": 16
+        },
+        {
+          "timeIndex": 0,
+          "oldId": "0-R2",
+          "newId": "0-R2",
+          "overlapCells": 36,
+          "oldCells": 36,
+          "newCells": 36
+        },
+        {
+          "timeIndex": 1,
+          "oldId": "1-R1",
+          "newId": "1-R1",
+          "overlapCells": 23,
+          "oldCells": 23,
+          "newCells": 23
+        },
+        {
+          "timeIndex": 1,
+          "oldId": "1-R2",
+          "newId": "1-R2",
+          "overlapCells": 69,
+          "oldCells": 69,
+          "newCells": 69
+        },
+        {
+          "timeIndex": 2,
+          "oldId": "2-R1",
+          "newId": "2-R1",
+          "overlapCells": 23,
+          "oldCells": 23,
+          "newCells": 23
+        },
+        {
+          "timeIndex": 2,
+          "oldId": "2-R2",
+          "newId": "2-R2",
+          "overlapCells": 21,
+          "oldCells": 21,
+          "newCells": 21
+        },
+        {
+          "timeIndex": 2,
+          "oldId": "2-R3",
+          "newId": "2-R3",
+          "overlapCells": 21,
+          "oldCells": 21,
+          "newCells": 21
+        },
+        {
+          "timeIndex": 3,
+          "oldId": "3-R1",
+          "newId": "3-R2",
+          "overlapCells": 26,
+          "oldCells": 26,
+          "newCells": 26
+        },
+        {
+          "timeIndex": 3,
+          "oldId": "3-R2",
+          "newId": "3-R3",
+          "overlapCells": 26,
+          "oldCells": 26,
+          "newCells": 26
+        },
+        {
+          "timeIndex": 4,
+          "oldId": "4-R1",
+          "newId": "4-R1",
+          "overlapCells": 23,
+          "oldCells": 23,
+          "newCells": 23
+        },
+        {
+          "timeIndex": 4,
+          "oldId": "4-R2",
+          "newId": "4-R2",
+          "overlapCells": 42,
+          "oldCells": 42,
+          "newCells": 42
+        },
+        {
+          "timeIndex": 4,
+          "oldId": "4-R3",
+          "newId": "4-R3",
+          "overlapCells": 45,
+          "oldCells": 45,
+          "newCells": 45
+        },
+        {
+          "timeIndex": 5,
+          "oldId": "5-R1",
+          "newId": "5-R1",
+          "overlapCells": 23,
+          "oldCells": 23,
+          "newCells": 23
+        },
+        {
+          "timeIndex": 5,
+          "oldId": "5-R2",
+          "newId": "5-R2",
+          "overlapCells": 92,
+          "oldCells": 92,
+          "newCells": 92
+        },
+        {
+          "timeIndex": 5,
+          "oldId": "5-R3",
+          "newId": "5-R3",
+          "overlapCells": 11,
+          "oldCells": 11,
+          "newCells": 11
+        }
+      ],
+      "newRegions": [
+        {
+          "time": "2026-12-04T18:00:00Z",
+          "id": "3-R1",
+          "cells": 22
+        }
+      ],
+      "disappearedRegions": [],
+      "linkChanges": [
+        {
+          "key": "2:2-R1->4-R1",
+          "step": 2,
+          "oldRelation": "unconfirmed",
+          "newRelation": "absent",
+          "oldGrade": "strong",
+          "oldScore": 0.9878260869565219,
+          "changed": true,
+          "addedStations": [],
+          "removedStations": [
+            "P1",
+            "P2",
+            "P3"
+          ],
+          "overlapDelta": -23
+        }
+      ],
+      "gapResolutions": [
+        {
+          "oldGapLinkId": "2:2-R1->4-R1",
+          "oldFrom": "2-R1",
+          "oldTo": "4-R1",
+          "oldMissingStations": [
+            "P1"
+          ],
+          "newPath": [
+            {
+              "step": 2,
+              "from": "2-R1",
+              "to": "3-R1",
+              "relation": "continue",
+              "grade": "supported",
+              "overlapCells": 22,
+              "stations": [
+                "P1",
+                "P2",
+                "P3"
+              ]
+            },
+            {
+              "step": 3,
+              "from": "3-R1",
+              "to": "4-R1",
+              "relation": "continue",
+              "grade": "supported",
+              "overlapCells": 22,
+              "stations": [
+                "P1",
+                "P2",
+                "P3"
+              ]
+            }
+          ],
+          "resolved": true,
+          "note": "补入缺测帧实测后，旧版“无法确认”桥接被 2 段相邻证据链取代（2-R1→3-R1/continue，3-R1→4-R1/continue）"
+        }
+      ],
+      "notes": [
+        "资料摘要变化：2ebf40daa215 → d3df8ffab7e2（补入实测后重新判定）",
+        "补入缺测帧实测后，旧版“无法确认”桥接被 2 段相邻证据链取代（2-R1→3-R1/continue，3-R1→4-R1/continue）"
+      ]
+    },
+    {
+      "oldName": "round2-recovered",
+      "newName": "round3-supplement",
+      "oldDataSha": "d3df8ffab7e2ade512cb1ba240e7d2701e3f9c0fe706d539795e263357aa6694",
+      "newDataSha": "cf365139a9dc4a2b0a644a73381007908516a02abc87d99d8acf8f331cc4987c",
+      "dataChanged": true,
+      "regionMatches": [
+        {
+          "timeIndex": 0,
+          "oldId": "0-R1",
+          "newId": "0-R1",
+          "overlapCells": 10,
+          "oldCells": 16,
+          "newCells": 14
+        },
+        {
+          "timeIndex": 0,
+          "oldId": "0-R2",
+          "newId": "0-R2",
+          "overlapCells": 36,
+          "oldCells": 36,
+          "newCells": 36
+        },
+        {
+          "timeIndex": 1,
+          "oldId": "1-R1",
+          "newId": "1-R1",
+          "overlapCells": 16,
+          "oldCells": 23,
+          "newCells": 32
+        },
+        {
+          "timeIndex": 1,
+          "oldId": "1-R2",
+          "newId": "1-R2",
+          "overlapCells": 69,
+          "oldCells": 69,
+          "newCells": 69
+        },
+        {
+          "timeIndex": 2,
+          "oldId": "2-R1",
+          "newId": "2-R1",
+          "overlapCells": 19,
+          "oldCells": 23,
+          "newCells": 36
+        },
+        {
+          "timeIndex": 2,
+          "oldId": "2-R2",
+          "newId": "2-R2",
+          "overlapCells": 21,
+          "oldCells": 21,
+          "newCells": 21
+        },
+        {
+          "timeIndex": 2,
+          "oldId": "2-R3",
+          "newId": "2-R3",
+          "overlapCells": 21,
+          "oldCells": 21,
+          "newCells": 21
+        },
+        {
+          "timeIndex": 3,
+          "oldId": "3-R1",
+          "newId": "3-R1",
+          "overlapCells": 21,
+          "oldCells": 22,
+          "newCells": 40
+        },
+        {
+          "timeIndex": 3,
+          "oldId": "3-R2",
+          "newId": "3-R2",
+          "overlapCells": 26,
+          "oldCells": 26,
+          "newCells": 26
+        },
+        {
+          "timeIndex": 3,
+          "oldId": "3-R3",
+          "newId": "3-R3",
+          "overlapCells": 26,
+          "oldCells": 26,
+          "newCells": 26
+        },
+        {
+          "timeIndex": 4,
+          "oldId": "4-R1",
+          "newId": "4-R1",
+          "overlapCells": 21,
+          "oldCells": 23,
+          "newCells": 42
+        },
+        {
+          "timeIndex": 4,
+          "oldId": "4-R2",
+          "newId": "4-R2",
+          "overlapCells": 42,
+          "oldCells": 42,
+          "newCells": 42
+        },
+        {
+          "timeIndex": 4,
+          "oldId": "4-R3",
+          "newId": "4-R3",
+          "overlapCells": 45,
+          "oldCells": 45,
+          "newCells": 45
+        },
+        {
+          "timeIndex": 5,
+          "oldId": "5-R1",
+          "newId": "5-R1",
+          "overlapCells": 21,
+          "oldCells": 23,
+          "newCells": 40
+        },
+        {
+          "timeIndex": 5,
+          "oldId": "5-R2",
+          "newId": "5-R2",
+          "overlapCells": 92,
+          "oldCells": 92,
+          "newCells": 92
+        },
+        {
+          "timeIndex": 5,
+          "oldId": "5-R3",
+          "newId": "5-R3",
+          "overlapCells": 11,
+          "oldCells": 11,
+          "newCells": 11
+        }
+      ],
+      "newRegions": [],
+      "disappearedRegions": [],
+      "linkChanges": [
+        {
+          "key": "0:0-R1->1-R1",
+          "step": 0,
+          "oldRelation": "continue",
+          "newRelation": "continue",
+          "oldGrade": "supported",
+          "newGrade": "supported",
+          "oldScore": 0.8941463078569866,
+          "newScore": 0.8960624720623835,
+          "addedStations": [
+            "PX"
+          ],
+          "removedStations": [],
+          "overlapDelta": -2,
+          "changed": true
+        },
+        {
+          "key": "1:1-R1->2-R1",
+          "step": 1,
+          "oldRelation": "continue",
+          "newRelation": "continue",
+          "oldGrade": "strong",
+          "newGrade": "supported",
+          "oldScore": 0.9878260869565219,
+          "newScore": 0.9521546745340386,
+          "addedStations": [
+            "PX"
+          ],
+          "removedStations": [],
+          "overlapDelta": 9,
+          "changed": true
+        },
+        {
+          "key": "2:2-R1->3-R1",
+          "step": 2,
+          "oldRelation": "continue",
+          "newRelation": "continue",
+          "oldGrade": "supported",
+          "newGrade": "supported",
+          "oldScore": 0.953939393939394,
+          "newScore": 0.87637256143827,
+          "addedStations": [
+            "PX"
+          ],
+          "removedStations": [],
+          "overlapDelta": 9,
+          "changed": true
+        },
+        {
+          "key": "3:3-R1->4-R1",
+          "step": 3,
+          "oldRelation": "continue",
+          "newRelation": "continue",
+          "oldGrade": "supported",
+          "newGrade": "supported",
+          "oldScore": 0.953939393939394,
+          "newScore": 0.9072473599241928,
+          "addedStations": [
+            "PX"
+          ],
+          "removedStations": [],
+          "overlapDelta": 15,
+          "changed": true
+        },
+        {
+          "key": "4:4-R1->5-R1",
+          "step": 4,
+          "oldRelation": "continue",
+          "newRelation": "continue",
+          "oldGrade": "strong",
+          "newGrade": "supported",
+          "oldScore": 0.9817391304347827,
+          "newScore": 0.9269634297376534,
+          "addedStations": [
+            "PX"
+          ],
+          "removedStations": [],
+          "overlapDelta": 15,
+          "changed": true
+        }
+      ],
+      "gapResolutions": [],
+      "notes": [
+        "资料摘要变化：d3df8ffab7e2 → cf365139a9dc（补入实测后重新判定）"
+      ]
+    }
+  ],
+  "runs": [
+    {
+      "name": "round1-initial",
+      "round": "v1",
+      "runId": "96543ed98688",
+      "dataSha": "adc552c5f2c5853405eb04bc17f7dd81eab8387a27bd51867b15a6ab6a0eccea"
+    },
+    {
+      "name": "round2-recovered",
+      "round": "v2",
+      "runId": "9890a8679923",
+      "dataSha": "9c7a4e614c16c59b3b9c166321d06fe18b60b08a52c9c216b94e7f74a6b5fa98"
+    },
+    {
+      "name": "round3-supplement",
+      "round": "v3",
+      "runId": "fac843511a73",
+      "dataSha": "6880c8836a473d6f4ad6b34bc94a79a8302fcd4658470e3fc3019a99a9c26533"
+    }
+  ],
+  "artifacts": [
+    "runs/round1-initial/composite.svg",
+    "runs/round1-initial/composite.png",
+    "runs/round2-recovered/composite.svg",
+    "runs/round2-recovered/composite.png",
+    "runs/round3-supplement/composite.svg",
+    "runs/round3-supplement/composite.png",
+    "composite-lineage.svg",
+    "composite-lineage.png"
+  ]
+}

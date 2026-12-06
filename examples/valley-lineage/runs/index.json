@@ -1,0 +1,125 @@
+[
+  {
+    "kind": "lineage-run",
+    "name": "round1-initial",
+    "runId": "96543ed98688",
+    "createdAt": "2026-12-06T08:00:00.000Z",
+    "toolVersion": "1.0.0",
+    "datasetId": "valley-lineage-v1",
+    "dataSha256": "adc552c5f2c5853405eb04bc17f7dd81eab8387a27bd51867b15a6ab6a0eccea",
+    "profileId": "valley-lineage-profile",
+    "profileSha256": "ea667e6a9b152a423ff5c21e34f62613d5541cbee4d998c4be0fb6ed8e7b2c11",
+    "optionsHash": "4b08a6d76ca9ba1fef450d44b856c36b6a13fcad5eef6e1529c13e5f6786885e",
+    "identity": "96543ed98688a365eceb9514f4141fceceedbfaca7236adfdc4674103ceccaaf",
+    "lineageSha256": "52f47c79bc020371e65c28238cec3937c3d5e06859080cfe867557f3fa307d9f",
+    "times": [
+      "2026-12-04T00:00:00Z",
+      "2026-12-04T06:00:00Z",
+      "2026-12-04T12:00:00Z",
+      "2026-12-04T18:00:00Z",
+      "2026-12-05T00:00:00Z",
+      "2026-12-05T06:00:00Z"
+    ],
+    "summary": {
+      "regions": 15,
+      "links": 32,
+      "selectedLinks": 13,
+      "relations": {
+        "continue": 8,
+        "split": 1,
+        "merge": 1,
+        "unconfirmed": 1,
+        "birth": 1,
+        "death": 0
+      },
+      "ambiguousBoundaries": 1,
+      "gapBridges": 1
+    },
+    "artifacts": [
+      "composite.png",
+      "composite.svg"
+    ]
+  },
+  {
+    "kind": "lineage-run",
+    "name": "round2-recovered",
+    "runId": "9890a8679923",
+    "createdAt": "2026-12-06T08:00:00.000Z",
+    "toolVersion": "1.0.0",
+    "datasetId": "valley-lineage-v2",
+    "dataSha256": "9c7a4e614c16c59b3b9c166321d06fe18b60b08a52c9c216b94e7f74a6b5fa98",
+    "profileId": "valley-lineage-profile",
+    "profileSha256": "ea667e6a9b152a423ff5c21e34f62613d5541cbee4d998c4be0fb6ed8e7b2c11",
+    "optionsHash": "4b08a6d76ca9ba1fef450d44b856c36b6a13fcad5eef6e1529c13e5f6786885e",
+    "identity": "9890a8679923ef7f6f66960d5f657b9ae73c0439123e8d7f98d5fbfa8d973020",
+    "lineageSha256": "384efa04562c0ebdbbc277de352bc5ed71609b8db29a480b545454746e3a6625",
+    "times": [
+      "2026-12-04T00:00:00Z",
+      "2026-12-04T06:00:00Z",
+      "2026-12-04T12:00:00Z",
+      "2026-12-04T18:00:00Z",
+      "2026-12-05T00:00:00Z",
+      "2026-12-05T06:00:00Z"
+    ],
+    "summary": {
+      "regions": 16,
+      "links": 37,
+      "selectedLinks": 14,
+      "relations": {
+        "continue": 10,
+        "split": 1,
+        "merge": 1,
+        "unconfirmed": 0,
+        "birth": 1,
+        "death": 0
+      },
+      "ambiguousBoundaries": 1,
+      "gapBridges": 0
+    },
+    "artifacts": [
+      "composite.png",
+      "composite.svg"
+    ]
+  },
+  {
+    "kind": "lineage-run",
+    "name": "round3-supplement",
+    "runId": "fac843511a73",
+    "createdAt": "2026-12-06T08:00:00.000Z",
+    "toolVersion": "1.0.0",
+    "datasetId": "valley-lineage-v3",
+    "dataSha256": "6880c8836a473d6f4ad6b34bc94a79a8302fcd4658470e3fc3019a99a9c26533",
+    "profileId": "valley-lineage-profile",
+    "profileSha256": "ea667e6a9b152a423ff5c21e34f62613d5541cbee4d998c4be0fb6ed8e7b2c11",
+    "optionsHash": "4b08a6d76ca9ba1fef450d44b856c36b6a13fcad5eef6e1529c13e5f6786885e",
+    "identity": "fac843511a73731bb7485a8ec358b4dacb3ffa5e89677407720e3d9872155950",
+    "lineageSha256": "e2a92d5819301a0ec3123f86eb07116d8f4f1ccd4792f459f7c5132f55f38187",
+    "times": [
+      "2026-12-04T00:00:00Z",
+      "2026-12-04T06:00:00Z",
+      "2026-12-04T12:00:00Z",
+      "2026-12-04T18:00:00Z",
+      "2026-12-05T00:00:00Z",
+      "2026-12-05T06:00:00Z"
+    ],
+    "summary": {
+      "regions": 16,
+      "links": 37,
+      "selectedLinks": 14,
+      "relations": {
+        "continue": 10,
+        "split": 1,
+        "merge": 1,
+        "unconfirmed": 0,
+        "birth": 1,
+        "death": 0
+      },
+      "ambiguousBoundaries": 1,
+      "gapBridges": 0
+    },
+    "artifacts": [
+      "composite.png",
+      "composite.svg"
+    ]
+  }
+]

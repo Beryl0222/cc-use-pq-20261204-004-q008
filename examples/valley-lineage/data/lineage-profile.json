@@ -1,0 +1,13 @@
+{
+  "id": "valley-lineage-profile",
+  "rangeKm": 5.5,
+  "crossRangeKm": 5.5,
+  "azimuthDegrees": 0,
+  "sill": 6,
+  "nugget": 0.02,
+  "lapsePerKm": -6.5,
+  "horizonKm": 11,
+  "neighbors": 6,
+  "minNeighbors": 3,
+  "maxStdDev": 2.5
+}

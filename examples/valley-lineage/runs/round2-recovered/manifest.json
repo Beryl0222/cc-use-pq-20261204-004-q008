@@ -1,0 +1,41 @@
+{
+  "kind": "lineage-run",
+  "name": "round2-recovered",
+  "runId": "9890a8679923",
+  "createdAt": "2026-12-06T08:00:00.000Z",
+  "toolVersion": "1.0.0",
+  "datasetId": "valley-lineage-v2",
+  "dataSha256": "9c7a4e614c16c59b3b9c166321d06fe18b60b08a52c9c216b94e7f74a6b5fa98",
+  "profileId": "valley-lineage-profile",
+  "profileSha256": "ea667e6a9b152a423ff5c21e34f62613d5541cbee4d998c4be0fb6ed8e7b2c11",
+  "optionsHash": "4b08a6d76ca9ba1fef450d44b856c36b6a13fcad5eef6e1529c13e5f6786885e",
+  "identity": "9890a8679923ef7f6f66960d5f657b9ae73c0439123e8d7f98d5fbfa8d973020",
+  "lineageSha256": "384efa04562c0ebdbbc277de352bc5ed71609b8db29a480b545454746e3a6625",
+  "times": [
+    "2026-12-04T00:00:00Z",
+    "2026-12-04T06:00:00Z",
+    "2026-12-04T12:00:00Z",
+    "2026-12-04T18:00:00Z",
+    "2026-12-05T00:00:00Z",
+    "2026-12-05T06:00:00Z"
+  ],
+  "summary": {
+    "regions": 16,
+    "links": 37,
+    "selectedLinks": 14,
+    "relations": {
+      "continue": 10,
+      "split": 1,
+      "merge": 1,
+      "unconfirmed": 0,
+      "birth": 1,
+      "death": 0
+    },
+    "ambiguousBoundaries": 1,
+    "gapBridges": 0
+  },
+  "artifacts": [
+    "composite.png",
+    "composite.svg"
+  ]
+}
